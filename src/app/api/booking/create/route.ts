@@ -59,18 +59,12 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       return NextResponse.json({ error: "Invalid service or package selection." }, { status: 400 });
     }
 
-    // Validate date is not in the past and is a working day
-    const selectedDate = new Date(date + "T00:00:00");
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
+    // Validate date is not in the past (using string YYYY-MM-DD)
+    const now = new Date();
+    const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
 
-    if (selectedDate < today) {
+    if (date < todayStr) {
       return NextResponse.json({ error: "Cannot book an appointment in the past." }, { status: 400 });
-    }
-
-    const dayOfWeek = selectedDate.getDay();
-    if (!BUSINESS_HOURS.workingDays.includes(dayOfWeek)) {
-      return NextResponse.json({ error: "We are closed on Sundays. Please select a Monday–Saturday date." }, { status: 400 });
     }
 
     // Validate time slot

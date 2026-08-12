@@ -9,6 +9,14 @@ const schema = z.object({
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
 });
 
+function getTodayString(): string {
+  const d = new Date();
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
 export async function GET(req: NextRequest): Promise<NextResponse> {
   try {
     const { searchParams } = new URL(req.url);
@@ -19,34 +27,27 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
       return NextResponse.json({ error: "Invalid date format." }, { status: 400 });
     }
 
-    const selectedDate = new Date(parsed.data.date + "T00:00:00");
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
+    const selectedDateStr = parsed.data.date;
+    const todayStr = getTodayString();
 
-    // Check if it's a working day
-    const dayOfWeek = selectedDate.getDay();
-    if (!BUSINESS_HOURS.workingDays.includes(dayOfWeek)) {
-      return NextResponse.json({ available: [], closed: true, reason: "Closed on Sundays" });
-    }
-
-    // Get all booked slots for this date
+    // Get all active bookings for this date (OTP_PENDING, VERIFIED, CONFIRMED)
     const bookedSlots = await prisma.booking.findMany({
       where: {
-        date: parsed.data.date,
+        date: selectedDateStr,
         status: { in: ["OTP_PENDING", "VERIFIED", "CONFIRMED"] },
       },
       select: { timeSlot: true },
     });
 
-    // Get blocked slots
+    // Get manually blocked slots from admin
     const blockedSlots = await prisma.blockedSlot.findMany({
       where: {
-        date: parsed.data.date,
+        date: selectedDateStr,
       },
       select: { timeSlot: true },
     });
 
-    const bookedSet = new Set([
+    const busySet = new Set([
       ...bookedSlots.map((b: { timeSlot: string }) => b.timeSlot),
       ...blockedSlots.map((b: { timeSlot: string }) => b.timeSlot),
     ]);
@@ -54,23 +55,24 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
     const isFullyBlocked = blockedSlots.some((b: { timeSlot: string }) => b.timeSlot === "all");
 
     if (isFullyBlocked) {
-      return NextResponse.json({ available: [], closed: true, reason: "Fully booked" });
+      return NextResponse.json({ available: [], closed: true, reason: "Full day marked busy by admin." });
     }
 
-    // For today, filter out past time slots
-    const isToday = selectedDate.getTime() === today.getTime();
+    const isToday = selectedDateStr === todayStr;
     const now = new Date();
     const currentHour = now.getHours();
     const currentMinute = now.getMinutes();
 
+    // Filter available slots
     const available = BUSINESS_HOURS.timeSlots.filter((slot) => {
-      if (bookedSet.has(slot)) return false;
+      // If manually blocked or booked, slot is BUSY
+      if (busySet.has(slot)) return false;
 
+      // For today only, filter out past time slots
       if (isToday) {
         const [hour, minute] = slot.split(":").map(Number);
-        // Need at least 30 minutes advance
         const slotMinutes = (hour ?? 0) * 60 + (minute ?? 0);
-        const nowMinutes = currentHour * 60 + currentMinute + 30;
+        const nowMinutes = currentHour * 60 + currentMinute + 30; // 30 mins advance requirement
         if (slotMinutes <= nowMinutes) return false;
       }
 
@@ -83,3 +85,4 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
     return NextResponse.json({ error: "Failed to fetch availability." }, { status: 500 });
   }
 }
+

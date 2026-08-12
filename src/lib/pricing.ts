@@ -130,7 +130,7 @@ export function getTrustedPrice(serviceId: string, packageId: string): number | 
 export const BUSINESS_HOURS = {
   openTime: "10:00",
   closeTime: "20:00",
-  workingDays: [1, 2, 3, 4, 5, 6], // Mon–Sat (0=Sun, 6=Sat)
+  workingDays: [0, 1, 2, 3, 4, 5, 6], // Mon–Sun (0=Sun, 6=Sat — open every day)
   timeSlots: [
     "10:00", "10:30", "11:00", "11:30",
     "12:00", "12:30", "13:00", "13:30",

@@ -218,10 +218,10 @@ p, span, li, a, label, div {
 
 /* ─── OTP Input ──────────────────────────────────────────────────── */
 .otp-input {
-  width: 48px;
-  height: 56px;
+  width: clamp(38px, 11vw, 48px);
+  height: clamp(46px, 13vw, 56px);
   text-align: center;
-  font-size: 1.5rem;
+  font-size: clamp(1.2rem, 4vw, 1.5rem);
   font-weight: 700;
   border: 1px solid var(--border-subtle);
   border-radius: 14px;

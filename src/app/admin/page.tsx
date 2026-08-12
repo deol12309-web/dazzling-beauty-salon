@@ -56,7 +56,7 @@ export default function AdminLoginPage() {
             <User size={18} className="text-[#d4af37]" />
             <input
               type="text"
-              placeholder="Username"
+              placeholder="Authorized Admin (deol12309@gmail.com)"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               className="flex-1 bg-transparent text-sm outline-none placeholder:text-white/40"

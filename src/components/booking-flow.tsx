@@ -359,14 +359,14 @@ export default function BookingFlow({ initialServiceId, initialPackageId }: Book
           <div className="space-y-4 min-w-0">
             <h2 className="font-display text-xl sm:text-2xl text-[#111111]">Choose a Date</h2>
             <p className="text-sm text-[#1a1a1a]/70">Select your preferred appointment date. We are open Monday–Saturday.</p>
-            <div className="flex items-center gap-3 rounded-[1.25rem] border border-[#e7d8c7] bg-white p-4 min-w-0">
+            <div className="flex items-center gap-3 rounded-[1.25rem] border border-[#e7d8c7] bg-white p-3.5 sm:p-4 min-w-0 min-h-[48px]">
               <CalendarDays size={20} className="shrink-0 text-[#b76e79]" />
               <input
                 type="date"
                 min={today}
                 value={booking.date}
                 onChange={(e) => setBooking((prev) => ({ ...prev, date: e.target.value, timeSlot: "" }))}
-                className="flex-1 min-w-0 bg-transparent text-[#111111] outline-none text-sm"
+                className="flex-1 min-w-0 bg-transparent text-[#111111] outline-none text-base sm:text-sm"
                 aria-label="Appointment date"
               />
             </div>
@@ -374,7 +374,7 @@ export default function BookingFlow({ initialServiceId, initialPackageId }: Book
             <button
               onClick={() => goTo("select-time")}
               disabled={!booking.date}
-              className="w-full rounded-full bg-[#111111] py-3 text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-[#faf9f6] disabled:opacity-40 transition hover:bg-[#333]"
+              className="w-full min-h-[48px] rounded-full bg-[#111111] py-3.5 px-5 text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-[#faf9f6] disabled:opacity-40 transition hover:bg-[#333] active:scale-[0.99]"
             >
               See Available Times
             </button>
@@ -407,13 +407,13 @@ export default function BookingFlow({ initialServiceId, initialPackageId }: Book
                     onClick={() => {
                       setBooking((prev) => ({ ...prev, timeSlot: slot }));
                     }}
-                    className={`rounded-[1rem] border py-2.5 px-1 text-xs sm:text-sm font-medium transition min-w-0 ${
+                    className={`min-h-[46px] rounded-[1rem] border py-2 px-1 text-xs sm:text-sm font-medium transition min-w-0 ${
                       booking.timeSlot === slot
                         ? "border-[#d4af37] bg-[#fffaf4] text-[#111111] shadow-[0_0_0_2px_rgba(212,175,55,0.3)]"
                         : "border-[#e7d8c7] bg-white text-[#111111] hover:border-[#b76e79]"
                     }`}
                   >
-                    <Clock size={12} className="mx-auto mb-1 text-[#b76e79]" />
+                    <Clock size={12} className="mx-auto mb-0.5 text-[#b76e79]" />
                     {slot}
                   </button>
                 ))}
@@ -422,7 +422,7 @@ export default function BookingFlow({ initialServiceId, initialPackageId }: Book
             <button
               onClick={() => goTo("customer-details")}
               disabled={!booking.timeSlot}
-              className="w-full rounded-full bg-[#111111] py-3 text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-[#faf9f6] disabled:opacity-40 transition hover:bg-[#333]"
+              className="w-full min-h-[48px] rounded-full bg-[#111111] py-3.5 px-5 text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-[#faf9f6] disabled:opacity-40 transition hover:bg-[#333] active:scale-[0.99]"
             >
               Continue
             </button>
@@ -435,21 +435,21 @@ export default function BookingFlow({ initialServiceId, initialPackageId }: Book
             <h2 className="font-display text-xl sm:text-2xl text-[#111111]">Your Details</h2>
             <p className="text-sm text-[#1a1a1a]/70">We&apos;ll send your OTP to your mobile number for verification.</p>
             <div className="space-y-3">
-              <div className="flex items-center gap-3 rounded-[1.25rem] border border-[#e7d8c7] bg-white px-4 py-3 min-w-0">
+              <div className="flex items-center gap-3 rounded-[1.25rem] border border-[#e7d8c7] bg-white px-4 py-3 min-w-0 min-h-[48px]">
                 <User size={18} className="shrink-0 text-[#b76e79]" />
                 <input
                   type="text"
                   placeholder="Full Name"
                   value={booking.name}
                   onChange={(e) => setBooking((prev) => ({ ...prev, name: e.target.value }))}
-                  className="flex-1 min-w-0 bg-transparent text-sm text-[#111111] outline-none placeholder:text-[#1a1a1a]/40"
+                  className="flex-1 min-w-0 bg-transparent text-base sm:text-sm text-[#111111] outline-none placeholder:text-[#1a1a1a]/40"
                   maxLength={100}
                 />
               </div>
-              <div className="flex items-center gap-3 rounded-[1.25rem] border border-[#e7d8c7] bg-white px-4 py-3 min-w-0">
+              <div className="flex items-center gap-3 rounded-[1.25rem] border border-[#e7d8c7] bg-white px-4 py-3 min-w-0 min-h-[48px]">
                 <Phone size={18} className="shrink-0 text-[#b76e79]" />
                 <div className="flex items-center gap-2 flex-1 min-w-0">
-                  <span className="text-sm text-[#1a1a1a]/60 shrink-0">+91</span>
+                  <span className="text-base sm:text-sm text-[#1a1a1a]/60 shrink-0">+91</span>
                   <input
                     type="tel"
                     placeholder="10-digit mobile number"
@@ -457,7 +457,7 @@ export default function BookingFlow({ initialServiceId, initialPackageId }: Book
                     onChange={(e) =>
                       setBooking((prev) => ({ ...prev, phone: e.target.value.replace(/\D/g, "").slice(0, 10) }))
                     }
-                    className="flex-1 min-w-0 bg-transparent text-sm text-[#111111] outline-none placeholder:text-[#1a1a1a]/40"
+                    className="flex-1 min-w-0 bg-transparent text-base sm:text-sm text-[#111111] outline-none placeholder:text-[#1a1a1a]/40"
                     inputMode="tel"
                   />
                 </div>
@@ -466,7 +466,7 @@ export default function BookingFlow({ initialServiceId, initialPackageId }: Book
                 placeholder="Any special requests or notes (optional)"
                 value={booking.notes}
                 onChange={(e) => setBooking((prev) => ({ ...prev, notes: e.target.value }))}
-                className="w-full rounded-[1.25rem] border border-[#e7d8c7] bg-white px-4 py-3 text-sm text-[#111111] outline-none placeholder:text-[#1a1a1a]/40 focus:border-[#b76e79] min-h-[80px] resize-none"
+                className="w-full rounded-[1.25rem] border border-[#e7d8c7] bg-white px-4 py-3 text-base sm:text-sm text-[#111111] outline-none placeholder:text-[#1a1a1a]/40 focus:border-[#b76e79] min-h-[80px] resize-none"
                 maxLength={500}
               />
             </div>
@@ -483,7 +483,7 @@ export default function BookingFlow({ initialServiceId, initialPackageId }: Book
                 setSubmitError("");
                 goTo("review");
               }}
-              className="w-full rounded-full bg-[#111111] py-3 text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-[#faf9f6] transition hover:bg-[#333]"
+              className="w-full min-h-[48px] rounded-full bg-[#111111] py-3.5 px-5 text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-[#faf9f6] transition hover:bg-[#333] active:scale-[0.99]"
             >
               Review Booking
             </button>

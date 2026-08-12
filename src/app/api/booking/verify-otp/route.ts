@@ -44,7 +44,24 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       return NextResponse.json({ error: verification.error }, { status: 400 });
     }
 
-    // OTP verified — confirm booking
+    // OTP verified — check for race-condition double booking before confirming
+    const doubleBooked = await prisma.booking.findFirst({
+      where: {
+        date: booking.date,
+        timeSlot: booking.timeSlot,
+        status: { in: ["VERIFIED", "CONFIRMED"] },
+        id: { not: bookingRef },
+      },
+    });
+
+    if (doubleBooked) {
+      return NextResponse.json(
+        { error: "This slot was just booked by another customer. Please choose another time slot." },
+        { status: 409 }
+      );
+    }
+
+    // Confirm booking
     const confirmed = await prisma.booking.update({
       where: { id: bookingRef },
       data: {
