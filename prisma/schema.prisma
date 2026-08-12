@@ -1,0 +1,93 @@
+// Dazzling Beauty Salon — Prisma Schema
+// Database: PostgreSQL (Neon/Vercel Postgres)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Customer {
+  id        String    @id @default(cuid())
+  name      String
+  phone     String    @unique
+  createdAt DateTime  @default(now())
+  bookings  Booking[]
+
+  @@index([phone])
+}
+
+model Booking {
+  id              String        @id @default(cuid())
+  bookingId       String        @unique // Human-readable e.g. DBS-20240811-A3F2
+  customer        Customer      @relation(fields: [customerId], references: [id])
+  customerId      String
+  serviceId       String        // e.g. "bridal"
+  serviceName     String        // e.g. "Bridal Makeup"
+  packageId       String        // "start" | "premium" | "exclusive"
+  packageName     String        // "Start" | "Premium" | "Exclusive"
+  trustedPrice    Int           // Price in INR paisa — from server-side pricing map
+  date            String        // "YYYY-MM-DD"
+  timeSlot        String        // "10:00"
+  notes           String?
+  status          BookingStatus @default(OTP_PENDING)
+  paymentStatus   PaymentStatus @default(PENDING)
+  otpVerified     Boolean       @default(false)
+  notifWhatsApp1  NotifStatus   @default(PENDING)
+  notifWhatsApp2  NotifStatus   @default(PENDING)
+  notifEmail      NotifStatus   @default(PENDING)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([customerId])
+  @@index([date])
+  @@index([status])
+  @@index([bookingId])
+}
+
+model OTP {
+  id        String   @id @default(cuid())
+  phone     String
+  codeHash  String   // bcrypt hash of the OTP — never store plaintext
+  expiresAt DateTime
+  attempts  Int      @default(0)
+  verified  Boolean  @default(false)
+  resendCount Int    @default(0)
+  lastResendAt DateTime?
+  createdAt DateTime @default(now())
+
+  @@index([phone])
+}
+
+model BlockedSlot {
+  id       String @id @default(cuid())
+  date     String // "YYYY-MM-DD"
+  timeSlot String // "10:00" or "all" for full day block
+  reason   String?
+
+  @@unique([date, timeSlot])
+}
+
+enum BookingStatus {
+  OTP_PENDING
+  VERIFIED
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+enum NotifStatus {
+  PENDING
+  SENT
+  FAILED
+}
