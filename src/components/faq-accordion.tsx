@@ -60,21 +60,21 @@ export default function FAQAccordion() {
   };
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-3.5 luxury-text-contain">
       {faqs.map((faq, index) => (
         <div
           key={index}
-          className="overflow-hidden rounded-[1.5rem] border border-[#e7d8c7] bg-white"
+          className="overflow-hidden rounded-[1.6rem] border border-[#e7d8c7]/90 bg-white/90 shadow-2xs transition-all duration-300 hover:border-[#b76e79]/50"
         >
           <button
             onClick={() => toggle(index)}
-            className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
+            className="flex w-full items-center justify-between gap-4 px-6 py-4.5 text-left transition hover:bg-[#fffaf4]/60"
             aria-expanded={openIndex === index}
           >
-            <span className="font-medium text-[#111111] text-sm leading-relaxed">{faq.question}</span>
+            <span className="font-medium text-[#111111] text-sm leading-relaxed pr-2">{faq.question}</span>
             <motion.div
               animate={{ rotate: openIndex === index ? 180 : 0 }}
-              transition={{ duration: 0.2 }}
+              transition={{ duration: 0.25, ease: "easeInOut" }}
               className="flex-shrink-0 text-[#b76e79]"
             >
               <ChevronDown size={18} />
@@ -86,10 +86,10 @@ export default function FAQAccordion() {
                 initial={{ height: 0, opacity: 0 }}
                 animate={{ height: "auto", opacity: 1 }}
                 exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.3, ease: "easeInOut" }}
+                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                 className="overflow-hidden"
               >
-                <p className="border-t border-[#e7d8c7] px-5 py-4 text-sm leading-7 text-[#1a1a1a]/75">
+                <p className="border-t border-[#e7d8c7]/70 bg-[#fffaf4]/40 px-6 py-4.5 text-sm leading-7 text-[#1a1a1a]/80">
                   {faq.answer}
                 </p>
               </motion.div>
@@ -100,3 +100,4 @@ export default function FAQAccordion() {
     </div>
   );
 }
+

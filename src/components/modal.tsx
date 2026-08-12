@@ -57,32 +57,32 @@ export default function Modal({ isOpen, onClose, title, children, size = "md", s
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-[200] flex items-center justify-center p-4"
-          style={{ background: "rgba(10, 8, 6, 0.72)", backdropFilter: "blur(8px)" }}
+          transition={{ duration: 0.25 }}
+          className="fixed inset-0 z-[200] flex items-center justify-center p-4 sm:p-6"
+          style={{ background: "rgba(10, 8, 6, 0.78)", backdropFilter: "blur(12px)" }}
           onClick={handleBackdropClick}
           role="dialog"
           aria-modal="true"
           aria-labelledby={title ? titleId : undefined}
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 16 }}
+            initial={{ opacity: 0, scale: 0.96, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 8 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className={`relative w-full ${sizeClasses[size]} max-h-[90vh] overflow-y-auto rounded-[2rem] bg-[#faf9f6] shadow-[0_40px_100px_rgba(17,17,17,0.25)]`}
+            exit={{ opacity: 0, scale: 0.96, y: 8 }}
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className={`relative w-full ${sizeClasses[size]} max-h-[90vh] overflow-y-auto rounded-[2.5rem] border border-[#e7d8c7]/90 bg-[#faf9f6] shadow-[0_40px_100px_rgba(17,17,17,0.25)] luxury-text-contain`}
           >
             {(title || showClose) && (
-              <div className="flex items-start justify-between border-b border-[#e7d8c7] p-6">
+              <div className="flex items-center justify-between border-b border-[#e7d8c7]/80 px-7 py-6">
                 {title && (
-                  <h2 id={titleId} className="font-display text-2xl text-[#111111]">
+                  <h2 id={titleId} className="font-display text-2xl text-[#111111] pr-4 leading-snug">
                     {title}
                   </h2>
                 )}
                 {showClose && (
                   <button
                     onClick={onClose}
-                    className="ml-auto flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full border border-[#e7d8c7] bg-white text-[#111111] transition hover:border-[#b76e79] hover:text-[#b76e79]"
+                    className="ml-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#e7d8c7] bg-white text-[#111111] transition hover:border-[#b76e79] hover:text-[#b76e79] shadow-xs"
                     aria-label="Close modal"
                   >
                     <X size={16} />
@@ -90,7 +90,7 @@ export default function Modal({ isOpen, onClose, title, children, size = "md", s
                 )}
               </div>
             )}
-            <div className="p-6">{children}</div>
+            <div className="p-7">{children}</div>
           </motion.div>
         </motion.div>
       )}

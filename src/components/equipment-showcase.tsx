@@ -58,29 +58,29 @@ export default function EquipmentShowcase() {
         {EQUIPMENT_ITEMS.map((item, index) => (
           <motion.div
             key={item.id}
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.4, delay: index * 0.06 }}
+            transition={{ duration: 0.45, delay: index * 0.06, ease: [0.16, 1, 0.3, 1] }}
             onClick={() => setSelectedEquipment(item)}
-            className="group cursor-pointer rounded-[2rem] border border-white/70 bg-white/70 p-6 shadow-[0_16px_40px_rgba(17,17,17,0.06)] backdrop-blur-xl transition hover:border-[#b76e79] hover:shadow-[0_25px_60px_rgba(17,17,17,0.12)]"
+            className="group cursor-pointer rounded-[2.25rem] border border-[#e7d8c7]/80 bg-white/80 p-6.5 shadow-[0_20px_50px_-10px_rgba(17,17,17,0.05)] backdrop-blur-2xl transition duration-300 hover:border-[#d4af37]/60 hover:shadow-[0_30px_70px_-10px_rgba(17,17,17,0.12)] luxury-text-contain"
           >
-            <div className={`flex h-14 w-14 items-center justify-center rounded-[1.25rem] bg-gradient-to-br ${item.iconAccent} text-[#111111] transition group-hover:scale-105`}>
-              <Sparkles size={24} className="text-[#b76e79]" />
+            <div className={`flex h-14 w-14 items-center justify-center rounded-[1.35rem] bg-gradient-to-br ${item.iconAccent} text-[#111111] transition duration-300 group-hover:scale-105 border border-white/60 shadow-sm`}>
+              <Sparkles size={22} className="text-[#b76e79]" />
             </div>
 
-            <div className="mt-6 text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-[#b76e79]">
+            <div className="mt-6 text-[0.65rem] font-semibold uppercase tracking-[0.32em] text-[#b76e79]">
               {item.category}
             </div>
 
-            <h3 className="mt-2 font-display text-xl text-[#111111]">{item.name}</h3>
+            <h3 className="mt-2.5 font-display text-xl text-[#111111] leading-snug">{item.name}</h3>
 
-            <p className="mt-2 text-xs text-[#1a1a1a]/70 line-clamp-2 leading-relaxed">
+            <p className="mt-2.5 text-xs text-[#1a1a1a]/75 line-clamp-2 leading-relaxed">
               {item.description}
             </p>
 
-            <div className="mt-4 flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.25em] text-[#111111]/70 group-hover:text-[#b76e79]">
-              <Info size={14} />
+            <div className="mt-5 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.25em] text-[#111111]/80 group-hover:text-[#b76e79] pt-2 border-t border-[#e7d8c7]/40 transition">
+              <Info size={14} className="shrink-0" />
               <span>Learn Details</span>
             </div>
           </motion.div>
@@ -95,23 +95,23 @@ export default function EquipmentShowcase() {
         size="md"
       >
         {selectedEquipment && (
-          <div className="space-y-6">
+          <div className="space-y-6 luxury-text-contain">
             <div className="text-[0.65rem] font-semibold uppercase tracking-[0.35em] text-[#b76e79]">
               {selectedEquipment.category}
             </div>
 
-            <p className="text-base leading-relaxed text-[#1a1a1a]/80">
+            <p className="text-base leading-relaxed text-[#1a1a1a]/85">
               {selectedEquipment.description}
             </p>
 
             <div>
-              <h4 className="text-xs font-semibold uppercase tracking-[0.3em] text-[#111111] mb-3">
+              <h4 className="text-xs font-semibold uppercase tracking-[0.3em] text-[#111111] mb-3.5">
                 Key Performance Highlights
               </h4>
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 {selectedEquipment.highlights.map((h) => (
-                  <div key={h} className="flex items-center gap-2 rounded-[1rem] border border-[#e7d8c7] bg-[#fffaf4] p-3 text-sm text-[#111111]">
-                    <Sparkles size={14} className="text-[#d4af37] flex-shrink-0" />
+                  <div key={h} className="flex items-center gap-2.5 rounded-[1.2rem] border border-[#e7d8c7]/90 bg-[#fffaf4] p-3.5 text-sm text-[#111111]">
+                    <Sparkles size={14} className="text-[#d4af37] shrink-0" />
                     <span>{h}</span>
                   </div>
                 ))}
@@ -120,7 +120,7 @@ export default function EquipmentShowcase() {
 
             <button
               onClick={() => setSelectedEquipment(null)}
-              className="w-full rounded-full bg-[#111111] py-3 text-sm font-semibold uppercase tracking-[0.25em] text-[#faf9f6] transition hover:bg-[#333]"
+              className="w-full rounded-full border border-[#111111] bg-[#111111] py-3.5 text-xs font-semibold uppercase tracking-[0.25em] text-[#faf9f6] transition hover:bg-[#282828] shadow-md"
             >
               Close
             </button>
@@ -130,3 +130,4 @@ export default function EquipmentShowcase() {
     </div>
   );
 }
+
