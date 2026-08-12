@@ -4,6 +4,8 @@ import { prisma } from "@/lib/prisma";
 import { getTrustedPrice, getService, getPackage, BUSINESS_HOURS } from "@/lib/pricing";
 import { createOTP, sendOTPSMS, generateBookingId } from "@/lib/otp";
 
+export const dynamic = "force-dynamic";
+
 const schema = z.object({
   serviceId: z.string().min(1),
   packageId: z.enum(["start", "premium", "exclusive"]),

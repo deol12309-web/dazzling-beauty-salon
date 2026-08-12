@@ -4,6 +4,8 @@ import { prisma } from "@/lib/prisma";
 import { verifyOTP } from "@/lib/otp";
 import { sendBookingEmail, getWhatsAppLinks } from "@/lib/notifications";
 
+export const dynamic = "force-dynamic";
+
 const schema = z.object({
   bookingRef: z.string().min(1),
   phone: z.string().regex(/^[6-9]\d{9}$/),

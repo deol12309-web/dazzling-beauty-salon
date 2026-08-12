@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { verifyAdminCredentials, createAdminSession } from "@/lib/auth";
 
+export const dynamic = "force-dynamic";
+
 const schema = z.object({
   username: z.string().min(1),
   password: z.string().min(1),

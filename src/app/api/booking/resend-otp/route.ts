@@ -3,6 +3,8 @@ import { z } from "zod";
 import { resendOTP, sendOTPSMS } from "@/lib/otp";
 import { prisma } from "@/lib/prisma";
 
+export const dynamic = "force-dynamic";
+
 const schema = z.object({
   bookingRef: z.string().min(1),
   phone: z.string().regex(/^[6-9]\d{9}$/),

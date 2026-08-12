@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { destroyAdminSession } from "@/lib/auth";
 
+export const dynamic = "force-dynamic";
+
 export async function POST(): Promise<NextResponse> {
   await destroyAdminSession();
   return NextResponse.json({ success: true });

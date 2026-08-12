@@ -4,6 +4,8 @@ import { getAdminSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { sendBookingEmail } from "@/lib/notifications";
 
+export const dynamic = "force-dynamic";
+
 const patchSchema = z.object({
   action: z.enum(["cancel", "complete", "retry-email", "retry-whatsapp"]),
 });

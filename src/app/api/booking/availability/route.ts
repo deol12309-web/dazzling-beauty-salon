@@ -3,6 +3,8 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { BUSINESS_HOURS } from "@/lib/pricing";
 
+export const dynamic = "force-dynamic";
+
 const schema = z.object({
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
 });
