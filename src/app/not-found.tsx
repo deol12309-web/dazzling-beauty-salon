@@ -24,7 +24,7 @@ export default function NotFound() {
         <div className="mt-8 flex flex-col gap-3">
           <Link
             href="/"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#111111] py-3.5 text-xs font-semibold uppercase tracking-[0.25em] text-[#faf9f6] transition hover:bg-[#333]"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#b8913f] via-[#c5a059] to-[#9a7530] py-3.5 text-xs font-extrabold uppercase tracking-[0.25em] text-white transition hover:shadow-md cursor-pointer"
           >
             <span>Return to Homepage</span>
             <ArrowRight size={14} />
@@ -32,7 +32,7 @@ export default function NotFound() {
 
           <Link
             href="/booking"
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-[#e7d8c7] bg-white py-3.5 text-xs font-semibold uppercase tracking-[0.25em] text-[#111111] transition hover:border-[#b76e79]"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-[#c5a059]/40 bg-white py-3.5 text-xs font-semibold uppercase tracking-[0.25em] text-[#2c1f0e] transition hover:border-[#b8913f]"
           >
             <span>Book Appointment</span>
           </Link>

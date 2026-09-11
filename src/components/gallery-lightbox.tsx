@@ -82,34 +82,36 @@ export default function GalleryLightbox() {
 
   return (
     <div>
-      {/* Grid */}
-      <div className="grid gap-6.5 md:grid-cols-2 xl:grid-cols-3">
+      {/* Grid with generous spacing and containment */}
+      <div className="grid gap-6 sm:gap-8 md:grid-cols-2 xl:grid-cols-3 min-w-0 max-w-full">
         {GALLERY_ITEMS.map((item, index) => (
           <motion.article
             key={item.id}
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.5, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
             onClick={() => openLightbox(index)}
-            className="group cursor-pointer rounded-[2rem] border border-[#e7d8c7]/80 bg-white/85 p-5.5 shadow-[0_20px_50px_-10px_rgba(17,17,17,0.05)] transition duration-300 hover:border-[#b76e79]/60 hover:shadow-[0_30px_70px_-10px_rgba(17,17,17,0.12)] luxury-text-contain"
+            className="group cursor-pointer rounded-[2.25rem] border border-[#e6dccf]/80 bg-[#fdfbf7] p-6 sm:p-7 shadow-[0_20px_50px_-10px_rgba(28,27,26,0.04)] transition-all duration-500 hover:border-[#c5a059]/50 hover:shadow-[0_30px_80px_-15px_rgba(197,160,89,0.12)] hover:-translate-y-1 luxury-text-contain min-w-0 max-w-full overflow-hidden flex flex-col justify-between"
           >
-            <div className={`h-52 rounded-[1.4rem] bg-gradient-to-br ${item.accent} p-5 relative overflow-hidden shadow-inner`}>
-              <div className="flex h-full items-end justify-between rounded-[1.15rem] border border-white/70 bg-white/45 p-4.5 backdrop-blur-md transition duration-300 group-hover:bg-white/65 min-w-0">
-                <div className="min-w-0 luxury-text-contain">
-                  <div className="text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-[#b76e79]">
-                    {item.category}
-                  </div>
-                  <div className="mt-1 font-display text-xl text-[#111111] leading-snug truncate">{item.title}</div>
-                </div>
-                <div className="flex h-10 w-10 items-center justify-center rounded-full border border-white/80 bg-white/90 text-[#111111] transition duration-300 group-hover:scale-110 shrink-0 shadow-xs">
-                  <Sparkles size={16} className="text-[#b76e79]" />
-                </div>
+            <div className={`h-56 rounded-[1.6rem] bg-gradient-to-br ${item.accent} p-5 relative overflow-hidden shadow-inner flex items-center justify-center`}>
+              <div className="flex w-full flex-col items-center text-center justify-center rounded-[1.25rem] border border-white/80 bg-white/70 p-5 backdrop-blur-md transition duration-500 group-hover:bg-white/85 min-w-0 max-w-full">
+                <span className="text-[0.62rem] sm:text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-[#c5a059] block max-w-full truncate">
+                  {item.category}
+                </span>
+                <h3 className="mt-1.5 font-display text-lg sm:text-xl font-medium text-[#1c1b1a] leading-snug break-words text-balance max-w-full">
+                  {item.title}
+                </h3>
               </div>
             </div>
-            <div className="mt-4 flex items-center justify-between pt-1">
-              <span className="text-[0.68rem] uppercase tracking-[0.25em] text-[#b76e79] font-semibold">View Equipment Details</span>
-              <span className="text-[0.68rem] text-[#111111]/45 uppercase tracking-wider">Click to expand</span>
+
+            <div className="mt-5 flex items-center justify-between pt-2 border-t border-[#e6dccf]/50">
+              <span className="text-[0.68rem] sm:text-[0.72rem] uppercase tracking-[0.25em] text-[#c5a059] font-semibold truncate pr-2">
+                View Equipment Details
+              </span>
+              <span className="text-[0.65rem] sm:text-[0.68rem] text-[#363532]/50 uppercase tracking-widest shrink-0">
+                Expand
+              </span>
             </div>
           </motion.article>
         ))}
@@ -122,17 +124,17 @@ export default function GalleryLightbox() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="lightbox-overlay p-4"
+            className="lightbox-overlay p-4 sm:p-6"
             onClick={closeLightbox}
           >
             <div
-              className="relative max-w-3xl w-full rounded-[2.75rem] border border-white/50 bg-[#faf9f6] p-6 shadow-2xl md:p-10 luxury-text-contain"
+              className="relative max-w-3xl w-full rounded-[2.5rem] border border-white/60 bg-[#faf8f5] p-6 sm:p-9 shadow-2xl luxury-text-contain min-w-0 max-w-full overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Close Button */}
               <button
                 onClick={closeLightbox}
-                className="absolute top-6 right-6 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-[#e7d8c7] bg-white text-[#111111] transition hover:bg-[#111111] hover:text-white shadow-sm"
+                className="absolute top-5 right-5 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-[#e6dccf] bg-white text-[#2c1f0e] transition hover:bg-[#b8913f] hover:text-white shadow-sm"
                 aria-label="Close lightbox"
               >
                 <X size={18} />
@@ -141,14 +143,14 @@ export default function GalleryLightbox() {
               {/* Prev / Next controls */}
               <button
                 onClick={prevImage}
-                className="absolute left-4 top-1/2 -translate-y-1/2 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-[#e7d8c7] bg-white/90 text-[#111111] shadow-md transition hover:bg-[#111111] hover:text-white"
+                className="absolute left-4 top-1/2 -translate-y-1/2 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-[#e6dccf] bg-white/95 text-[#2c1f0e] shadow-md transition hover:bg-[#b8913f] hover:text-white"
                 aria-label="Previous image"
               >
                 <ChevronLeft size={20} />
               </button>
               <button
                 onClick={nextImage}
-                className="absolute right-4 top-1/2 -translate-y-1/2 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-[#e7d8c7] bg-white/90 text-[#111111] shadow-md transition hover:bg-[#111111] hover:text-white"
+                className="absolute right-4 top-1/2 -translate-y-1/2 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-[#e6dccf] bg-white/95 text-[#2c1f0e] shadow-md transition hover:bg-[#b8913f] hover:text-white"
                 aria-label="Next image"
               >
                 <ChevronRight size={20} />
@@ -159,28 +161,32 @@ export default function GalleryLightbox() {
                 const currentItem = GALLERY_ITEMS[selectedIndex];
                 if (!currentItem) return null;
                 return (
-                  <div className="space-y-6 px-4 py-2 sm:px-8">
+                  <div className="space-y-6 px-3 py-2 sm:px-6 min-w-0 max-w-full">
                     <div className={`h-64 rounded-[2rem] bg-gradient-to-br ${currentItem.accent} p-6 flex items-center justify-center shadow-inner`}>
-                      <div className="rounded-[1.5rem] border border-white/80 bg-white/70 p-6 text-center backdrop-blur-md max-w-md shadow-sm min-w-0">
-                        <span className="text-[0.65rem] font-semibold uppercase tracking-[0.35em] text-[#b76e79]">
+                      <div className="rounded-[1.5rem] border border-white/80 bg-white/80 p-6 text-center backdrop-blur-md max-w-md shadow-sm min-w-0 max-w-full">
+                        <span className="text-[0.62rem] sm:text-[0.68rem] font-semibold uppercase tracking-[0.3em] text-[#c5a059] block truncate">
                           {currentItem.category}
                         </span>
-                        <h3 className="mt-2 font-display text-2xl text-[#111111]">{currentItem.title}</h3>
+                        <h3 className="mt-2 font-display text-xl sm:text-2xl font-medium text-[#1c1b1a] break-words text-balance">
+                          {currentItem.title}
+                        </h3>
                       </div>
                     </div>
 
-                    <div>
-                      <h4 className="text-xs font-semibold uppercase tracking-[0.3em] text-[#b76e79]">Description</h4>
-                      <p className="mt-2 text-base text-[#1a1a1a]/85 leading-relaxed">{currentItem.description}</p>
+                    <div className="text-center sm:text-left">
+                      <h4 className="text-xs font-semibold uppercase tracking-[0.3em] text-[#c5a059]">Description</h4>
+                      <p className="mt-2 text-sm sm:text-base text-[#363532]/85 leading-relaxed break-words text-pretty">
+                        {currentItem.description}
+                      </p>
                     </div>
 
-                    <div>
-                      <h4 className="text-xs font-semibold uppercase tracking-[0.3em] text-[#b76e79]">Specifications</h4>
-                      <div className="mt-3 flex flex-wrap gap-2.5">
+                    <div className="text-center sm:text-left">
+                      <h4 className="text-xs font-semibold uppercase tracking-[0.3em] text-[#c5a059]">Specifications</h4>
+                      <div className="mt-3 flex flex-wrap gap-2.5 justify-center sm:justify-start max-w-full">
                         {currentItem.specs.map((spec) => (
                           <span
                             key={spec}
-                            className="rounded-full border border-[#e7d8c7] bg-white px-3.5 py-1.5 text-xs font-medium text-[#111111] shadow-2xs"
+                            className="rounded-full border border-[#e6dccf] bg-white px-4 py-1.5 text-xs font-medium text-[#1c1b1a] shadow-2xs truncate max-w-full"
                           >
                             {spec}
                           </span>

@@ -35,7 +35,17 @@ export default function OTPInput({ length = 6, value, onChange, error, disabled 
 
   const handleChange = useCallback(
     (index: number, inputValue: string) => {
-      const digit = inputValue.replace(/\D/g, "").slice(-1);
+      const digits = inputValue.replace(/\D/g, "");
+      if (digits.length > 1) {
+        // Multi-digit paste or SMS auto-fill on mobile
+        const pasted = digits.slice(0, length);
+        onChange(pasted);
+        const nextIdx = pasted.length < length ? pasted.length : length - 1;
+        inputs.current[nextIdx]?.focus();
+        return;
+      }
+
+      const digit = digits.slice(-1);
       const newValues = [...localValues];
       newValues[index] = digit;
       onChange(newValues.join(""));
@@ -44,7 +54,7 @@ export default function OTPInput({ length = 6, value, onChange, error, disabled 
         focusNext(index);
       }
     },
-    [localValues, onChange, focusNext]
+    [localValues, onChange, focusNext, length]
   );
 
   const handleKeyDown = useCallback(
@@ -82,7 +92,7 @@ export default function OTPInput({ length = 6, value, onChange, error, disabled 
 
   return (
     <div className="space-y-3">
-      <div className="flex gap-2 justify-center">
+      <div className="flex gap-1.5 sm:gap-2 justify-center max-w-full overflow-x-auto py-1">
         {Array.from({ length }).map((_, index) => (
           <input
             key={index}
@@ -91,7 +101,12 @@ export default function OTPInput({ length = 6, value, onChange, error, disabled 
             }}
             type="text"
             inputMode="numeric"
-            maxLength={1}
+            pattern="[0-9]*"
+            maxLength={index === 0 ? length : 1}
+            autoComplete="one-time-code"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
             value={localValues[index] ?? ""}
             onChange={(e) => handleChange(index, e.target.value)}
             onKeyDown={(e) => handleKeyDown(index, e)}

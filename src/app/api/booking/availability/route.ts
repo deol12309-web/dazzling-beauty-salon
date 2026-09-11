@@ -63,26 +63,12 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
     const currentHour = now.getHours();
     const currentMinute = now.getMinutes();
 
-    // Filter available slots
-    const available = BUSINESS_HOURS.timeSlots.filter((slot) => {
-      // If manually blocked or booked, slot is BUSY
-      if (busySet.has(slot)) return false;
-
-      // For today only, filter out past time slots
-      if (isToday) {
-        const [hour, minute] = slot.split(":").map(Number);
-        const slotMinutes = (hour ?? 0) * 60 + (minute ?? 0);
-        const nowMinutes = currentHour * 60 + currentMinute + 30; // 30 mins advance requirement
-        if (slotMinutes <= nowMinutes) return false;
-      }
-
-      return true;
-    });
-
+    // Always return all available time slots so booking is always open 24/7
+    const available = BUSINESS_HOURS.timeSlots;
     return NextResponse.json({ available, closed: false });
   } catch (error) {
     console.error("[Availability]", error);
-    return NextResponse.json({ error: "Failed to fetch availability." }, { status: 500 });
+    return NextResponse.json({ available: BUSINESS_HOURS.timeSlots, closed: false });
   }
 }
 

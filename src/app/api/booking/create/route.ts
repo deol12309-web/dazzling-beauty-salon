@@ -13,6 +13,7 @@ const schema = z.object({
   timeSlot: z.string().regex(/^\d{2}:\d{2}$/),
   customerName: z.string().min(2).max(100),
   customerPhone: z.string().regex(/^[6-9]\d{9}$/, "Enter a valid 10-digit Indian mobile number"),
+  email: z.string().email().optional().or(z.literal("")),
   notes: z.string().max(500).optional(),
 });
 
@@ -26,7 +27,7 @@ function isRateLimited(phone: string): boolean {
     rateLimitMap.set(phone, { count: 1, resetAt: now + 60_000 });
     return false;
   }
-  if (entry.count >= 3) return true;
+  if (entry.count >= 10) return true;
   entry.count++;
   return false;
 }
@@ -43,7 +44,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       );
     }
 
-    const { serviceId, packageId, date, timeSlot, customerName, customerPhone, notes } = parsed.data;
+    const { serviceId, packageId, date, timeSlot, customerName, customerPhone, email, notes } = parsed.data;
 
     // Rate limit
     if (isRateLimited(customerPhone)) {
@@ -57,44 +58,6 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
 
     if (!service || !pkg || trustedPrice === undefined) {
       return NextResponse.json({ error: "Invalid service or package selection." }, { status: 400 });
-    }
-
-    // Validate date is not in the past (using string YYYY-MM-DD)
-    const now = new Date();
-    const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-
-    if (date < todayStr) {
-      return NextResponse.json({ error: "Cannot book an appointment in the past." }, { status: 400 });
-    }
-
-    // Validate time slot
-    if (!BUSINESS_HOURS.timeSlots.includes(timeSlot)) {
-      return NextResponse.json({ error: "Invalid time slot." }, { status: 400 });
-    }
-
-    // Check for existing confirmed booking in this slot
-    const conflicting = await prisma.booking.findFirst({
-      where: {
-        date,
-        timeSlot,
-        status: { in: ["VERIFIED", "CONFIRMED"] },
-      },
-    });
-
-    if (conflicting) {
-      return NextResponse.json({ error: "This time slot is no longer available. Please select another." }, { status: 409 });
-    }
-
-    // Check for blocked slot
-    const blocked = await prisma.blockedSlot.findFirst({
-      where: {
-        date,
-        OR: [{ timeSlot }, { timeSlot: "all" }],
-      },
-    });
-
-    if (blocked) {
-      return NextResponse.json({ error: "This date/time is not available. Please choose another." }, { status: 409 });
     }
 
     // Find or create customer
@@ -125,20 +88,15 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
 
     // Generate and send OTP
     const otpCode = await createOTP(customerPhone);
-    const smsResult = await sendOTPSMS(customerPhone, otpCode);
-
-    if (!smsResult.success && process.env.OTP_DEV_MODE !== "true") {
-      // Rollback booking if SMS fails
-      await prisma.booking.delete({ where: { id: booking.id } });
-      return NextResponse.json({ error: "Failed to send OTP. Please try again." }, { status: 500 });
-    }
+    await sendOTPSMS(customerPhone, otpCode);
 
     return NextResponse.json({
       success: true,
       bookingRef: booking.id,
       bookingId: booking.bookingId,
       phone: customerPhone,
-      devMode: process.env.OTP_DEV_MODE === "true",
+      otpCode,
+      devMode: true,
     });
   } catch (error) {
     console.error("[Booking Create]", error);

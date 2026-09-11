@@ -8,16 +8,16 @@ export const metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen bg-[#faf9f6] py-16 px-4 text-[#111111]">
-      <div className="mx-auto max-w-3xl rounded-[2.5rem] border border-[#e7d8c7] bg-white p-8 md:p-12 shadow-sm space-y-6">
-        <Link href="/" className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#b76e79]">
+    <div className="min-h-screen bg-[#fdf9f4] py-16 px-4 text-[#2c1f0e]">
+      <div className="mx-auto max-w-3xl rounded-[2.5rem] border border-[#e6dccf] bg-white p-8 md:p-12 shadow-xs space-y-6">
+        <Link href="/" className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#b8913f]">
           <ArrowLeft size={14} />
           Back to Salon
         </Link>
 
         <div>
-          <div className="text-[0.65rem] font-semibold uppercase tracking-[0.35em] text-[#b76e79]">Legal</div>
-          <h1 className="mt-2 font-display text-4xl font-bold text-[#111111]">Terms of Service</h1>
+          <div className="text-[0.65rem] font-semibold uppercase tracking-[0.35em] text-[#b8913f]">Legal</div>
+          <h1 className="mt-2 font-display text-4xl font-bold text-[#2c1f0e]">Terms of Service</h1>
           <p className="mt-2 text-xs text-[#999]">Last updated: August 2026</p>
         </div>
 

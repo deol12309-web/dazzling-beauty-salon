@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Sparkles } from "lucide-react";
 
 interface FAQItem {
   question: string;
@@ -48,7 +48,7 @@ const faqs: FAQItem[] = [
   {
     question: "Can I modify my booking?",
     answer:
-      "Currently, to change your booking details (date, time, service), please contact us directly by phone or WhatsApp as soon as possible, and we will assist you.",
+      "Currently, to change your booking details (date, time, service), please contact us directly by phone or WhatsApp as soon as possible, and we will assist you with any changes.",
   },
 ];
 
@@ -60,44 +60,58 @@ export default function FAQAccordion() {
   };
 
   return (
-    <div className="space-y-3.5 luxury-text-contain">
-      {faqs.map((faq, index) => (
-        <div
-          key={index}
-          className="overflow-hidden rounded-[1.6rem] border border-[#e7d8c7]/90 bg-white/90 shadow-2xs transition-all duration-300 hover:border-[#b76e79]/50"
-        >
-          <button
-            onClick={() => toggle(index)}
-            className="flex w-full items-center justify-between gap-4 px-6 py-4.5 text-left transition hover:bg-[#fffaf4]/60"
-            aria-expanded={openIndex === index}
+    <div className="space-y-3 luxury-text-contain min-w-0 max-w-full">
+      {faqs.map((faq, index) => {
+        const isOpen = openIndex === index;
+        return (
+          <motion.div
+            key={index}
+            initial={false}
+            animate={{
+              borderColor: isOpen ? "rgba(197,160,89,0.45)" : "rgba(230,220,207,0.8)",
+            }}
+            transition={{ duration: 0.3 }}
+            className="faq-card overflow-hidden rounded-[1.6rem] border bg-[#fdfbf7] shadow-2xs"
           >
-            <span className="font-medium text-[#111111] text-sm leading-relaxed pr-2">{faq.question}</span>
-            <motion.div
-              animate={{ rotate: openIndex === index ? 180 : 0 }}
-              transition={{ duration: 0.25, ease: "easeInOut" }}
-              className="flex-shrink-0 text-[#b76e79]"
+            <button
+              onClick={() => toggle(index)}
+              className={`flex w-full items-center justify-between gap-4 px-5 py-4.5 text-left transition-all duration-300 ${
+                isOpen ? "bg-gradient-to-r from-[#fffdf8] to-[#fdfbf7]" : "hover:bg-[#faf8f5]/60"
+              }`}
+              aria-expanded={isOpen}
             >
-              <ChevronDown size={18} />
-            </motion.div>
-          </button>
-          <AnimatePresence>
-            {openIndex === index && (
+              <span className="font-medium text-[#1c1b1a] text-[0.83rem] sm:text-[0.9rem] leading-snug pr-2 break-words text-balance">
+                {faq.question}
+              </span>
               <motion.div
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: "auto", opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
+                animate={{ rotate: isOpen ? 180 : 0, color: isOpen ? "#c5a059" : "#888" }}
                 transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                className="overflow-hidden"
+                className="flex-shrink-0"
               >
-                <p className="border-t border-[#e7d8c7]/70 bg-[#fffaf4]/40 px-6 py-4.5 text-sm leading-7 text-[#1a1a1a]/80">
-                  {faq.answer}
-                </p>
+                <ChevronDown size={17} />
               </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-      ))}
+            </button>
+
+            <AnimatePresence initial={false}>
+              {isOpen && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                  className="overflow-hidden"
+                >
+                  <div className="border-t border-[#e6dccf]/60 bg-gradient-to-b from-white/50 to-transparent px-5 py-4">
+                    <p className="text-[0.8rem] sm:text-[0.85rem] leading-[1.75] text-[#363532]/80 break-words text-pretty">
+                      {faq.answer}
+                    </p>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </motion.div>
+        );
+      })}
     </div>
   );
 }
-

@@ -18,6 +18,7 @@ export interface Service {
   longDescription: string;
   duration: string; // e.g. "2–3 hours"
   packages: ServicePackage[];
+  videoUrl?: string;
 }
 
 // ──────────────────────────────────────────────────────────────────────────────
@@ -28,6 +29,7 @@ export const SERVICES: Service[] = [
   {
     id: "bridal",
     name: "Bridal Makeup",
+    videoUrl: "/videos/bridal-makeup.mp4",
     description: "A luminous couture finish crafted for the most precious moment.",
     longDescription:
       "Our signature bridal experience combines premium airbrush technology, long-wear luxury cosmetics, and a meticulous consultation to ensure you look and feel extraordinary from the first ritual to the final reveal. Every detail is tailored to your skin tone, style, and vision.",
@@ -41,6 +43,7 @@ export const SERVICES: Service[] = [
   {
     id: "hair-smoothing",
     name: "Hair Smoothing",
+    videoUrl: "/videos/hair-smoothing.mp4",
     description: "Silken movement and polished finish with salon-grade precision.",
     longDescription:
       "Professional hair smoothing treatment using premium formulas that eliminate frizz, add brilliant shine, and maintain healthy hair structure. Results last up to 3–5 months with proper care.",
@@ -54,6 +57,7 @@ export const SERVICES: Service[] = [
   {
     id: "hydra-facial",
     name: "Hydra Facial",
+    videoUrl: "/videos/hydra-facial.mp4",
     description: "A gentle glow ritual with clinical comfort and lasting hydration.",
     longDescription:
       "Advanced hydradermabrasion treatment that cleanses, exfoliates, extracts impurities, and infuses nourishing serums in one seamless session. Leaves skin visibly radiant, plump, and refreshed — with zero downtime.",
@@ -67,6 +71,7 @@ export const SERVICES: Service[] = [
   {
     id: "airbrush",
     name: "Airbrush Makeup",
+    videoUrl: "/videos/airbrush-treatment.mp4",
     description: "Weightless perfection with immaculate skin texture and finish.",
     longDescription:
       "Professional airbrush application delivers a flawless, photogenic finish that is featherlight yet fully camera-ready. Ideal for events, editorial looks, and any occasion where perfection is the only standard.",
@@ -80,6 +85,7 @@ export const SERVICES: Service[] = [
   {
     id: "keratin",
     name: "Keratin Treatment",
+    videoUrl: "/videos/keratin.mp4",
     description: "A smoothing treatment that leaves hair refined, resilient, and radiant.",
     longDescription:
       "Premium keratin protein treatment that deeply conditions, smooths the hair cuticle, and reduces blow-dry time by up to 50%. Hair becomes manageable, glossy, and beautifully healthy-looking for months.",
@@ -93,6 +99,7 @@ export const SERVICES: Service[] = [
   {
     id: "luxury-facial",
     name: "Luxury Facial",
+    videoUrl: "/videos/luxury-facial.mp4",
     description: "Modern skincare with ritualistic calm and visible radiance.",
     longDescription:
       "A bespoke facial experience combining advanced skincare science with indulgent ritual. Each session is customised to your skin concerns — whether brightening, firming, hydrating, or balancing — delivering visible results in a serene environment.",
@@ -139,3 +146,7 @@ export const BUSINESS_HOURS = {
     "18:00", "18:30", "19:00", "19:30",
   ],
 };
+
+export function formatPrice(price: number): string {
+  return `₹${price.toLocaleString("en-IN")}`;
+}

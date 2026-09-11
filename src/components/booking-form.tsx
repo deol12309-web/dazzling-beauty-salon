@@ -152,7 +152,7 @@ export default function BookingForm() {
           <motion.button
             whileHover={{ scale: 1.02, y: -2 }}
             whileTap={{ scale: 0.98 }}
-            className="flex w-full items-center justify-center gap-2 rounded-full bg-[#111111] px-5 py-3 text-sm font-semibold uppercase tracking-[0.25em] text-[#faf9f6] transition"
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#b8913f] via-[#c5a059] to-[#9a7530] px-5 py-3 text-sm font-extrabold uppercase tracking-[0.25em] text-white shadow-md transition cursor-pointer"
             type="submit"
           >
             <CalendarDays size={16} />
